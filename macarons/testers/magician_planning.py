@@ -836,8 +836,18 @@ def run_magician_test(params_name,
 
             torch.cuda.empty_cache()
 
-            for start_cam_idx_i in range(len(settings.camera.start_positions)):
-                start_cam_idx = settings.camera.start_positions[start_cam_idx_i]
+            start_positions = list(settings.camera.start_positions)
+            selected_start_indices = list(range(len(start_positions)))
+
+            if hasattr(test_params, "start_position_indices") and test_params.start_position_indices is not None:
+                selected_start_indices = [int(idx) for idx in test_params.start_position_indices]
+            elif hasattr(test_params, "max_start_positions") and test_params.max_start_positions is not None:
+                selected_start_indices = selected_start_indices[:int(test_params.max_start_positions)]
+
+            print(f"Selected start position indices for {scene_name}: {selected_start_indices}")
+
+            for start_cam_idx_i in selected_start_indices:
+                start_cam_idx = start_positions[start_cam_idx_i]
                 print("\n" + "="*60)
                 print(f"Start cam index {start_cam_idx_i} for {scene_name}: {start_cam_idx}")
                 print("="*60)

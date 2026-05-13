@@ -43,6 +43,11 @@ pip install submodules/tetra_triangulation/ --no-build-isolation
 
 Download the dataset [here](https://huggingface.co/datasets/sli016/Macarons-plus-plus/tree/main) and place it under a `data/` folder in the project root.
 
+For custom scenes, prepare a scene directory containing at least an `.obj` mesh, then use `python generate_scene_data.py`
+with `configs/data/generate_scene_data_config.json` to generate or update `settings.json`, `occupied_pose.pt`,
+`visibility_ratio`, and default `start_positions`. The generator can follow the existing `Macarons++` scene templates
+to produce settings closer to the released dataset format.
+
 ### 4. Pretrained Weights
 
 Download the pretrained model weights from [Google Drive](https://drive.google.com/drive/folders/1wyc9_QFmcxOz4oerE8kCQ3I8LO5zioZL) and place them under a `weights/` folder in the project root.

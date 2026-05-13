@@ -1991,7 +1991,7 @@ class SceneSettings:
         self.x_min = scene_scale_factor * torch.Tensor(scene_settings['x_min']).to(device)
         self.x_max = scene_scale_factor * torch.Tensor(scene_settings['x_max']).to(device)
 
-        self.visibility_ratio = scene_settings['visibility_ratio']
+        self.visibility_ratio = scene_settings.get('visibility_ratio', 1.0)
 
 
 class CameraSettings:
@@ -2005,12 +2005,13 @@ class CameraSettings:
         self.pose_w = camera_settings['pose_w']
         self.pose_h = camera_settings['pose_h']
 
-        self.pose_n_elev = camera_settings['pose_n_theta']
+        self.pose_n_elev = camera_settings.get('pose_n_theta', camera_settings.get('pose_n_elev'))
         self.pose_n_azim = camera_settings['pose_n_azim']
 
-        self.start_positions = torch.Tensor(camera_settings['start_positions']).long().to(device)
+        start_positions = camera_settings.get('start_positions', [[0, 0, 0, 0, 0]])
+        self.start_positions = torch.Tensor(start_positions).long().to(device)
 
-        self.contrast_factor = camera_settings['contrast_factor']
+        self.contrast_factor = camera_settings.get('contrast_factor', 1.0)
 
 
 class Settings:

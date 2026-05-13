@@ -1,7 +1,8 @@
 *.pyc
-data/
-media/
-weights/
-results/
-scene_complete/
-RaDe-GS/
+__pycache__/
+/data/
+/media/
+/weights/
+/results/
+/scene_complete/
+/RaDe-GS/
